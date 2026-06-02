@@ -1,7 +1,8 @@
+
 # TCP Sentinel 🔍🛡️
 
 A professional **TCP/IP packet analysis and attack detection dashboard** built for cybersecurity portfolios. Upload a `.pcap` file and instantly see protocol distributions, top IPs and ports, and actionable security alerts powered by real detection logic.
-
+<img width="1117" height="762" alt="Software" src="https://github.com/user-attachments/assets/4989c90a-2e11-44de-8371-3b8170ab47b9" />
 > **Live Demo** — The frontend works standalone with pre-generated mock data. For live PCAP analysis, start the Python backend.
 
 ---
@@ -47,11 +48,21 @@ Each alert includes:
 
 ## 🖥️ Screenshots
 
-*[Screenshots section — add your own images here]*
+Dashboard preview after having uploaded a valid .pcap file. 
+<img width="1393" height="610" alt="Dashboard" src="https://github.com/user-attachments/assets/2e157058-af83-47ce-a548-761aa9210089" />
+Alerts section will be found below showing the necessary Low-to-High priority warnings to the user.
+<img width="1379" height="830" alt="Alerts" src="https://github.com/user-attachments/assets/cae54a1c-e9bb-44c4-a486-dab8712830cb" />
+Attack Detections - Clicking on an Alert will open a drop-down description analysis of the attacks / warning recieved.
+<img width="1226" height="560" alt="Attack Detection" src="https://github.com/user-attachments/assets/a96df4f3-ed09-43ba-ae78-3bd75531487f" />
+Exporting - You can export the analysis that was done with using the program and have downloaded as a .JSON / .CSV file.
+<img width="265" height="138" alt="Export" src="https://github.com/user-attachments/assets/072b68ce-bd83-4d36-a65d-4e6f2793c339" />
+
+
+
 
 | Dashboard Overview | Alerts Detail |
 |---|---|
-| ![Dashboard](https://via.placeholder.com/600x400?text=Dashboard+Preview) | ![Alerts](https://via.placeholder.com/600x400?text=Alerts+Detail) |
+| 📊[Dashboard](https://github.com/user-attachments/assets/2e157058-af83-47ce-a548-761aa9210089) | ⚠︎ [Alerts](https://github.com/user-attachments/assets/a96df4f3-ed09-43ba-ae78-3bd75531487f) |
 
 ---
 
@@ -97,6 +108,10 @@ tcp-sentinel/
 
 ### Frontend (Next.js)
 
+Run the ```Start.bat``` (Easy method)
+
+or
+
 ```bash
 # Install dependencies
 npm install
@@ -104,6 +119,9 @@ npm install
 # Start development server
 npm run dev
 ```
+
+
+
 
 Open [http://localhost:3000](http://localhost:3000) in your browser. The dashboard will load with demo data if the backend is not running.
 
