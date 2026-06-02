@@ -17,7 +17,7 @@ import { TopIPs } from "./top-ips";
 import { TopPorts } from "./top-ports";
 import { AlertsTable } from "./alerts-table";
 import { UploadZone } from "./upload-zone";
-import { Shield, Download, FileJson, FileSpreadsheet, Bug, Terminal } from "lucide-react";
+import { Shield, FileJson, FileSpreadsheet, Terminal } from "lucide-react";
 
 export function Dashboard() {
   const [data, setData] = useState<AnalysisResult | null>(null);
@@ -39,10 +39,14 @@ export function Dashboard() {
           setIsDemo(true);
           toast.info("Backend connected — upload a PCAP file for live analysis, or browsing demo data.");
         } catch {
-          // fallback to embedded mock
           setData(null);
           setIsDemo(true);
         }
+      } else {
+        // Load embedded mock data so the dashboard is never empty
+        const { mockFullResponse } = await import("@/lib/tcp-sentinel-api-mock");
+        setData(mockFullResponse());
+        setIsDemo(true);
       }
       setLoading(false);
     }
@@ -119,7 +123,7 @@ export function Dashboard() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
         {/* Upload */}
         <section className="mb-8">
-          <UploadZone onUpload={handleUpload} loading={uploading} />
+          <UploadZone onUpload={handleUpload} loading={uploading} backendOnline={backendOnline} />
         </section>
 
         {/* Demo banner */}
@@ -134,22 +138,8 @@ export function Dashboard() {
           <div className="flex items-center justify-center py-20">
             <div className="flex flex-col items-center gap-3">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
-              <p className="text-sm text-slate-400">Connecting to backend...</p>
+              <p className="text-sm text-slate-400">Loading...</p>
             </div>
-          </div>
-        )}
-
-        {/* No data state */}
-        {!loading && !data && (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="mb-4 rounded-2xl bg-slate-800/40 p-6">
-              <Terminal className="h-12 w-12 text-slate-600" />
-            </div>
-            <h2 className="text-xl font-semibold text-slate-300">Start Analysis</h2>
-            <p className="mt-2 max-w-md text-sm text-slate-500">
-              Upload a PCAP file to begin traffic analysis. If the Python backend is not running,
-              demo data will be loaded automatically.
-            </p>
           </div>
         )}
 
